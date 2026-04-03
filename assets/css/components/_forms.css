@@ -1,0 +1,303 @@
+/* Form Components */
+.form-group {
+    margin-bottom: var(--space-5);
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+    color: var(--moonlight);
+    font-size: 0.95rem;
+}
+
+.form-label.required::after {
+    content: '*';
+    color: var(--danger);
+    margin-left: 0.25rem;
+}
+
+/* Input fields */
+.form-control {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border: var(--border-space);
+    border-radius: var(--radius-md);
+    color: var(--starlight);
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+    font-family: inherit;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--cosmic-blue);
+    box-shadow: 0 0 0 3px rgba(74, 111, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-control::placeholder {
+    color: var(--comet-gray);
+    opacity: 0.7;
+}
+
+.form-control:disabled,
+.form-control[readonly] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Input sizes */
+.form-control-sm {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.875rem;
+    border-radius: var(--radius-sm);
+}
+
+.form-control-lg {
+    padding: var(--space-4) var(--space-5);
+    font-size: 1.125rem;
+    border-radius: var(--radius-lg);
+}
+
+/* Textarea */
+textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Select */
+select.form-control {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238a8ab8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right var(--space-3) center;
+    background-size: 1rem;
+    padding-right: var(--space-8);
+}
+
+/* Checkboxes and radios */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    cursor: pointer;
+    user-select: none;
+    margin-bottom: var(--space-2);
+}
+
+.form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--cosmic-blue);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.form-check-label {
+    cursor: pointer;
+    color: var(--moonlight);
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.form-check-inline {
+    display: inline-flex;
+    margin-right: var(--space-4);
+}
+
+/* File upload */
+.form-control-file {
+    display: block;
+    width: 100%;
+}
+
+.file-upload {
+    position: relative;
+}
+
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px dashed var(--border-space);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.file-upload-label:hover {
+    border-color: var(--cosmic-blue);
+    background: rgba(74, 111, 255, 0.05);
+}
+
+.file-upload-label span {
+    color: var(--comet-gray);
+}
+
+.file-upload-input {
+    position: absolute;
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.file-name {
+    color: var(--starlight);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 200px;
+}
+
+/* Form text */
+.form-text {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--comet-gray);
+    font-size: 0.85rem;
+    line-height: 1.4;
+}
+
+.form-text.error {
+    color: var(--danger);
+}
+
+/* Form validation */
+.form-control.is-valid {
+    border-color: var(--plasma-green);
+}
+
+.form-control.is-valid:focus {
+    box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.1);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1);
+}
+
+.invalid-feedback {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+.valid-feedback {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--plasma-green);
+    font-size: 0.85rem;
+}
+
+/* Form row */
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: calc(var(--space-3) * -1);
+}
+
+.form-row > .form-group {
+    padding: var(--space-3);
+    flex: 1 0 0%;
+    min-width: 200px;
+}
+
+/* Input groups */
+.input-group {
+    display: flex;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: var(--border-space);
+}
+
+.input-group .form-control {
+    border: none;
+    border-radius: 0;
+    flex: 1;
+}
+
+.input-group-prepend,
+.input-group-append {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-4);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--comet-gray);
+    font-size: 0.95rem;
+}
+
+.input-group-prepend {
+    border-right: var(--border-space);
+}
+
+.input-group-append {
+    border-left: var(--border-space);
+}
+
+/* Floating labels */
+.form-floating {
+    position: relative;
+}
+
+.form-floating .form-control {
+    padding-top: 1.625rem;
+    padding-bottom: 0.625rem;
+}
+
+.form-floating label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    padding: var(--space-3) var(--space-4);
+    pointer-events: none;
+    color: var(--comet-gray);
+    transition: all 0.2s ease;
+    transform-origin: 0 0;
+}
+
+.form-floating .form-control:focus ~ label,
+.form-floating .form-control:not(:placeholder-shown) ~ label {
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+    color: var(--cosmic-blue);
+}
+
+/* Range slider */
+.form-range {
+    width: 100%;
+    height: 1.5rem;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+}
+
+.form-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    background: var(--cosmic-blue);
+    border-radius: var(--radius-circle);
+    cursor: pointer;
+    margin-top: -0.5rem;
+}
+
+.form-range::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 0.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-pill);
+}

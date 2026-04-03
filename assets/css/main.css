@@ -1,0 +1,322 @@
+/* Main CSS - Imports all partials */
+
+/* Base */
+@import url('base/_reset.css');
+@import url('base/_variables.css');
+@import url('base/_typography.css');
+@import url('base/_utilities.css');
+
+/* Components */
+@import url('components/_buttons.css');
+@import url('components/_forms.css');
+@import url('components/_alerts.css');
+@import url('components/_cards.css');
+@import url('components/_navigation.css');
+@import url('components/_tables.css');
+@import url('components/_modals.css');
+@import url('components/_customization.css');
+
+/* Layouts */
+@import url('layouts/_grid.css');
+@import url('layouts/_header.css');
+@import url('layouts/_footer.css');
+@import url('layouts/_sidebar.css');
+
+/* Pages */
+@import url('pages/_home.css');
+@import url('pages/_gallery.css');
+@import url('pages/_artwork.css');
+@import url('pages/_profile.css');
+@import url('pages/_auth.css');
+@import url('pages/_dashboard.css');
+@import url('pages/_subscription.css');
+@import url('pages/_messages.css');
+@import url('pages/_add_work.css');
+@import url('pages/_edit_work.css');
+@import url('pages/_my_works.css');
+@import url('pages/_profile_settings.css');
+@import url('pages/_purchases.css');
+@import url('pages/_favorites.css');
+
+/* Themes */
+@import url('themes/_dark.css');
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+/* Animation utility classes */
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+
+.animate-pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+    background: linear-gradient(90deg, 
+        var(--space-card) 25%, 
+        rgba(255, 255, 255, 0.05) 50%, 
+        var(--space-card) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+}
+
+/* Delayed animations */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(90deg, 
+        rgba(255, 255, 255, 0.05) 25%, 
+        rgba(255, 255, 255, 0.1) 50%, 
+        rgba(255, 255, 255, 0.05) 75%);
+    background-size: 1000px 100%;
+    animation: shimmer 2s infinite linear;
+    border-radius: var(--radius-md);
+}
+
+.skeleton-circle {
+    border-radius: var(--radius-circle);
+}
+
+.skeleton-text {
+    height: 1em;
+    margin-bottom: 0.5em;
+}
+
+.skeleton-text:last-child {
+    margin-bottom: 0;
+    width: 80%;
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    
+    .container {
+        width: 100%;
+        max-width: none;
+        padding: 0;
+    }
+    
+    a {
+        color: black !important;
+        text-decoration: underline;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --border-space: 2px solid rgba(255, 255, 255, 0.2);
+        --cosmic-blue: #0055ff;
+        --plasma-green: #00cc66;
+        --nova-orange: #ff6600;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* RTL support */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .text-left { text-align: right; }
+[dir="rtl"] .text-right { text-align: left; }
+
+[dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .mr-auto { margin-right: 0; margin-left: auto; }
+
+[dir="rtl"] .border-l { border-left: none; border-right: var(--border-space); }
+[dir="rtl"] .border-r { border-right: none; border-left: var(--border-space); }
+
+/* Custom scrollbar for Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) rgba(255, 255, 255, 0.05);
+}
+
+/* Focus styles for keyboard navigation */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.js-focus-visible :focus:not(.focus-visible) {
+    outline: none;
+}
+
+/* Utility for screen readers only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Debug utility */
+.debug * {
+    outline: 1px solid red;
+}
+
+/* Page transitions */
+.page-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+}
+
+.page-exit {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.page-exit-active {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 300ms, transform 300ms;
+}
+
+/* Global styles */
+body {
+    background: var(--space-black);
+    color: var(--starlight);
+}
+
+main {
+    min-height: calc(100vh - 80px - 400px); /* Viewport - header - footer */
+    padding-top: var(--space-8);
+}
+
+/* Selection color */
+::selection {
+    background: rgba(74, 111, 255, 0.3);
+    color: var(--starlight);
+}
+
+::-moz-selection {
+    background: rgba(74, 111, 255, 0.3);
+    color: var(--starlight);
+}
+
+/* Placeholder styling */
+::placeholder {
+    color: var(--comet-gray);
+    opacity: 0.7;
+}
+
+:-ms-input-placeholder {
+    color: var(--comet-gray);
+    opacity: 0.7;
+}
+
+::-ms-input-placeholder {
+    color: var(--comet-gray);
+    opacity: 0.7;
+}
+
+/* Smooth scrolling for anchor links */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

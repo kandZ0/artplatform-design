@@ -1,0 +1,325 @@
+/* --- Customization Styles --- */
+
+/* 1. Фоны профиля (Backgrounds) */
+.profile-bg-cosmic {
+    background: linear-gradient(135deg, #2b1055, #7597de) !important;
+    background-size: 400% 400% !important;
+    animation: gradientBG 15s ease infinite !important;
+}
+
+.profile-bg-nebula {
+    background: linear-gradient(to right, #0f0c29, #302b63, #24243e) !important;
+}
+
+.profile-bg-galaxy {
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%) !important;
+}
+
+.profile-bg-gold {
+    background: linear-gradient(45deg, #000 0%, #1a1a00 50%, #000 100%) !important;
+    border: 1px solid #ffd700 !important;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 2. Рамки аватара (Avatar Frames) */
+.avatar-frame-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 5px; /* Отступ для рамки */
+    border-radius: 50%;
+}
+
+/* Золотая рамка */
+.frame-gold {
+    background: linear-gradient(45deg, #ffd700, #ffaa00, #ffd700);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    animation: spin-slow 10s linear infinite;
+}
+
+/* Неоновая рамка */
+.frame-neon {
+    background: linear-gradient(45deg, #00f260, #0575e6);
+    box-shadow: 0 0 15px rgba(5, 117, 230, 0.6);
+}
+
+/* Огненная рамка */
+.frame-fire {
+    background: linear-gradient(to top, #f12711, #f5af19);
+    box-shadow: 0 0 20px rgba(241, 39, 17, 0.6);
+    animation: pulse-glow 2s infinite;
+}
+
+@keyframes spin-slow {
+    100% { filter: hue-rotate(360deg); }
+}
+
+@keyframes pulse-glow {
+    0% { box-shadow: 0 0 10px rgba(241, 39, 17, 0.4); }
+    50% { box-shadow: 0 0 25px rgba(241, 39, 17, 0.8); }
+    100% { box-shadow: 0 0 10px rgba(241, 39, 17, 0.4); }
+}
+
+/* 3. Эффекты частиц (Particles) - CSS implementation */
+.particles-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Снег / Искры */
+.particle-dot {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: particleFloat 10s infinite linear;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100%) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+}
+
+/* UI для настроек (Dashboard) */
+.customization-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.custom-option {
+    border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    background: rgba(0,0,0,0.2);
+}
+
+.custom-option:hover {
+    border-color: #00a8ff;
+    transform: translateY(-2px);
+}
+
+.custom-option.active {
+    border-color: #00ff9d;
+    box-shadow: 0 0 10px rgba(0, 255, 157, 0.2);
+}
+
+.custom-option.locked {
+    opacity: 0.5;
+    cursor: not-allowed;
+    filter: grayscale(1);
+}
+
+.lock-icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    color: #ff4757;
+    background: rgba(0,0,0,0.8);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preview-box {
+    height: 60px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background: #333;
+}
+/* Рамка вокруг аватара */
+.avatar-frame-wrap {
+    padding: 6px; /* Ширина рамки */
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.frame-gold {
+    background: linear-gradient(45deg, #ffd700, #fff3a0, #b8860b);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.frame-fire {
+    background: linear-gradient(0deg, #ff4500, #ff8c00);
+    animation: pulse-fire 2s infinite alternate;
+}
+
+@keyframes pulse-fire {
+    from { box-shadow: 0 0 5px #ff4500; }
+    to { box-shadow: 0 0 20px #ff8c00; }
+}
+
+/* Фон профиля */
+.profile-bg-cosmic {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e) !important;
+    color: white;
+}
+
+/* Стили для кастомизации профиля */
+.custom-background {
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Фоны профиля */
+.bg-default { background: #1a1a1a; }
+.bg-cosmic { 
+    background: linear-gradient(135deg, #2b1055, #7597de) !important; 
+    background-image: none !important;
+}
+.bg-nebula { 
+    background: linear-gradient(to right, #0f0c29, #302b63, #24243e) !important;
+    background-image: none !important;
+}
+
+/* Рамки аватара */
+.avatar-frame-default { 
+    border: 5px solid #00a8ff; 
+}
+.avatar-frame-gold { 
+    border: 5px solid gold !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5) !important;
+}
+.avatar-frame-fire { 
+    border: 5px solid transparent !important;
+    background: linear-gradient(45deg, #ff6b6b, #ff9f43, #ffd93d) border-box !important;
+    box-shadow: 0 0 25px rgba(255, 107, 107, 0.6) !important;
+}
+
+/* Эффекты частиц */
+.particles-effect {
+    position: relative;
+    overflow: hidden;
+}
+
+.particles-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(100, 255, 218, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(74, 111, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, rgba(255, 154, 0, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { 
+        background-position: 0% 0%, 0% 0%, 0% 0%; 
+    }
+    25% { 
+        background-position: 10% 10%, 5% 20%, 15% 5%; 
+    }
+    50% { 
+        background-position: 20% 5%, 10% 10%, 5% 15%; 
+    }
+    75% { 
+        background-position: 5% 15%, 15% 5%, 10% 10%; 
+    }
+}
+
+/* Снежные частицы */
+.snow-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 40% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 50% 60%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 60% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 2%),
+        radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.1) 0%, transparent 2%);
+    pointer-events: none;
+    z-index: 1;
+    animation: snowFall 15s linear infinite;
+}
+
+@keyframes snowFall {
+    from {
+        background-position: 0 -100px;
+    }
+    to {
+        background-position: 0 100px;
+    }
+}
+
+/* Искры */
+.sparks-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 15% 25%, rgba(255, 215, 0, 0.2) 0%, transparent 3%),
+        radial-gradient(circle at 35% 45%, rgba(255, 69, 0, 0.2) 0%, transparent 3%),
+        radial-gradient(circle at 55% 65%, rgba(255, 20, 147, 0.2) 0%, transparent 3%),
+        radial-gradient(circle at 75% 85%, rgba(0, 191, 255, 0.2) 0%, transparent 3%);
+    pointer-events: none;
+    z-index: 1;
+    animation: sparkle 3s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0.3;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+/* Эффект свечения аватара */
+.avatar-glow-effect .avatar-glow {
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        opacity: 0.5; 
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.2);
+        background: radial-gradient(circle at center, 
+            rgba(0, 168, 255, 0.8) 0%,
+            rgba(0, 168, 255, 0.3) 50%,
+            transparent 80%);
+    }
+}

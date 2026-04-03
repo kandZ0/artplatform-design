@@ -1,0 +1,220 @@
+/* Alert Components */
+.alert {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-5);
+    border-left: 4px solid;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    animation: alertSlideIn 0.3s ease-out;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+@keyframes alertSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Alert with icon */
+.alert-icon {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-circle);
+    font-size: 0.9rem;
+}
+
+.alert-content {
+    flex: 1;
+}
+
+.alert-title {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+    font-size: 1rem;
+}
+
+.alert-message {
+    color: inherit;
+    opacity: 0.9;
+    line-height: 1.5;
+    font-size: 0.95rem;
+}
+
+.alert-close {
+    background: none;
+    border: none;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: var(--space-1);
+    margin-left: auto;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+}
+
+.alert-close:hover {
+    opacity: 1;
+}
+
+/* Alert variants */
+.alert-success {
+    border-left-color: var(--plasma-green);
+    background: rgba(0, 255, 157, 0.1);
+    color: var(--plasma-green);
+}
+
+.alert-success .alert-icon {
+    background: rgba(0, 255, 157, 0.2);
+}
+
+.alert-info {
+    border-left-color: var(--cosmic-blue);
+    background: rgba(74, 111, 255, 0.1);
+    color: var(--cosmic-blue);
+}
+
+.alert-info .alert-icon {
+    background: rgba(74, 111, 255, 0.2);
+}
+
+.alert-warning {
+    border-left-color: var(--nova-orange);
+    background: rgba(255, 107, 53, 0.1);
+    color: var(--nova-orange);
+}
+
+.alert-warning .alert-icon {
+    background: rgba(255, 107, 53, 0.2);
+}
+
+.alert-danger {
+    border-left-color: var(--danger);
+    background: rgba(255, 71, 87, 0.1);
+    color: var(--danger);
+}
+
+.alert-danger .alert-icon {
+    background: rgba(255, 71, 87, 0.2);
+}
+
+.alert-dark {
+    border-left-color: var(--comet-gray);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--moonlight);
+}
+
+.alert-dark .alert-icon {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Alert sizes */
+.alert-sm {
+    padding: var(--space-3) var(--space-4);
+}
+
+.alert-sm .alert-title {
+    font-size: 0.9rem;
+}
+
+.alert-sm .alert-message {
+    font-size: 0.85rem;
+}
+
+.alert-lg {
+    padding: var(--space-5) var(--space-6);
+}
+
+.alert-lg .alert-title {
+    font-size: 1.1rem;
+}
+
+.alert-lg .alert-message {
+    font-size: 1rem;
+}
+
+/* Alert with dismiss animation */
+.alert-dismissible {
+    padding-right: var(--space-10);
+    position: relative;
+}
+
+.alert-dismissible .alert-close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    margin-left: 0;
+}
+
+/* Toast alerts */
+.alert-toast {
+    position: fixed;
+    top: var(--space-6);
+    right: var(--space-6);
+    min-width: 300px;
+    max-width: 400px;
+    z-index: var(--z-popover);
+    box-shadow: var(--shadow-lg);
+    animation: toastSlideIn 0.3s ease-out;
+}
+
+@keyframes toastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.alert-toast.hiding {
+    animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* Banner alerts */
+.alert-banner {
+    border-radius: 0;
+    border-left: none;
+    border-bottom: 2px solid;
+    margin-bottom: 0;
+}
+
+.alert-banner.alert-success {
+    border-bottom-color: var(--plasma-green);
+}
+
+.alert-banner.alert-info {
+    border-bottom-color: var(--cosmic-blue);
+}
+
+.alert-banner.alert-warning {
+    border-bottom-color: var(--nova-orange);
+}
+
+.alert-banner.alert-danger {
+    border-bottom-color: var(--danger);
+}

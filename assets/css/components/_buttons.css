@@ -1,0 +1,244 @@
+/* Button Component */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-5);
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+}
+
+/* Button sizes */
+.btn-xs {
+    padding: var(--space-2) var(--space-3);
+    font-size: 0.75rem;
+    gap: var(--space-2);
+}
+
+.btn-sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: 0.85rem;
+    gap: var(--space-2);
+}
+
+.btn-md {
+    padding: var(--space-3) var(--space-5);
+    font-size: 0.95rem;
+    gap: var(--space-3);
+}
+
+.btn-lg {
+    padding: var(--space-4) var(--space-6);
+    font-size: 1.1rem;
+    gap: var(--space-4);
+}
+
+.btn-xl {
+    padding: var(--space-5) var(--space-8);
+    font-size: 1.25rem;
+    gap: var(--space-5);
+}
+
+/* Button variants */
+.btn-primary {
+    background: var(--gradient-primary);
+    color: var(--starlight);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--starlight);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--cosmic-blue);
+    transform: translateY(-3px);
+}
+
+.btn-success {
+    background: var(--gradient-secondary);
+    color: var(--space-black);
+    font-weight: 700;
+    border: none;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow-green);
+}
+
+.btn-outline-primary {
+    background: transparent;
+    border: 2px solid var(--cosmic-blue);
+    color: var(--cosmic-blue);
+}
+
+.btn-outline-primary:hover {
+    background: var(--cosmic-blue);
+    color: var(--starlight);
+    transform: translateY(-3px);
+}
+
+.btn-outline-secondary {
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    color: var(--comet-gray);
+}
+
+.btn-outline-secondary:hover {
+    border-color: var(--starlight);
+    color: var(--starlight);
+    transform: translateY(-3px);
+}
+
+.btn-danger {
+    background: rgba(255, 107, 53, 0.1);
+    border: 2px solid var(--nova-orange);
+    color: var(--nova-orange);
+}
+
+.btn-danger:hover {
+    background: var(--nova-orange);
+    color: var(--starlight);
+    transform: translateY(-3px);
+}
+
+.btn-ghost {
+    background: transparent;
+    border: none;
+    color: var(--comet-gray);
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--starlight);
+}
+
+/* Button with icon */
+.btn-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: var(--radius-circle);
+    justify-content: center;
+}
+
+.btn-icon.btn-sm {
+    width: 2rem;
+    height: 2rem;
+}
+
+.btn-icon.btn-lg {
+    width: 3rem;
+    height: 3rem;
+}
+
+/* Button states */
+.btn:disabled,
+.btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.btn:disabled:hover,
+.btn.disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* Button block */
+.btn-block {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+}
+
+/* Button group */
+.btn-group {
+    display: inline-flex;
+    border-radius: var(--radius-pill);
+    overflow: hidden;
+    border: var(--border-space);
+}
+
+.btn-group .btn {
+    border-radius: 0;
+    border: none;
+    position: relative;
+}
+
+.btn-group .btn:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: var(--border-space);
+}
+
+/* Ripple effect */
+.btn::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #fff 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 1s;
+}
+
+.btn:active::after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}
+
+/* Loading state */
+.btn.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.btn.loading::before {
+    content: '';
+    position: absolute;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: var(--radius-circle);
+    animation: spin 0.75s linear infinite;
+}

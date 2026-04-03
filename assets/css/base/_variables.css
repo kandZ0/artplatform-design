@@ -1,0 +1,130 @@
+/* CSS Variables - Cosmic Design System */
+:root {
+    /* Colors - Cosmic Palette */
+    --space-black: #0a0a12;
+    --space-gray: #12121f;
+    --space-card: #1a1a2e;
+    --space-card-hover: #22223a;
+    
+    --cosmic-blue: #4a6fff;
+    --cosmic-blue-hover: #3a5fef;
+    --neon-blue: #00b8ff;
+    --starlight: #ffffff;
+    --moonlight: #e0e0ff;
+    --comet-gray: #8a8ab8;
+    --nebula-purple: #8b5cf6;
+    --quantum-blue: #0ea5e9;
+    --plasma-green: #00ff9d;
+    --nova-orange: #ff6b35;
+    
+    /* Status Colors */
+    --success: #00ff9d;
+    --warning: #ffb347;
+    --danger: #ff4757;
+    --info: #4a6fff;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    --gradient-secondary: linear-gradient(135deg, var(--quantum-blue), var(--plasma-green));
+    --gradient-dark: linear-gradient(135deg, var(--space-gray), var(--space-card));
+    --gradient-accent: linear-gradient(135deg, var(--nebula-purple), var(--plasma-green));
+    
+    /* Shadows & Effects */
+    --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.25);
+    --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.35);
+    --shadow-xl: 0 20px 64px rgba(0, 0, 0, 0.4);
+    
+    --shadow-glow: 0 0 30px rgba(74, 111, 255, 0.2);
+    --shadow-glow-green: 0 0 30px rgba(0, 255, 157, 0.2);
+    --shadow-glow-purple: 0 0 30px rgba(139, 92, 246, 0.2);
+    
+    --border-space: 1px solid rgba(255, 255, 255, 0.08);
+    --border-glow: 1px solid rgba(74, 111, 255, 0.3);
+    --border-glow-green: 1px solid rgba(0, 255, 157, 0.3);
+    
+    /* Transitions */
+    --transition-fast: all 0.15s ease;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --transition-slow: all 0.6s ease;
+    
+    
+    /* Border Radius */
+    --radius-xs: 4px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-2xl: 24px;
+    --radius-pill: 50px;
+    --radius-circle: 50%;
+    
+    /* Spacing */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.5rem;   /* 24px */
+    --space-6: 2rem;     /* 32px */
+    --space-8: 3rem;     /* 48px */
+    --space-10: 4rem;    /* 64px */
+    --space-12: 6rem;    /* 96px */
+    
+    /* Z-index levels */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+    
+    /* Container sizes */
+    --container-xs: 100%;
+    --container-sm: 540px;
+    --container-md: 720px;
+    --container-lg: 960px;
+    --container-xl: 1140px;
+    --container-xxl: 1320px;
+}
+
+/* Container utility */
+.container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-right: var(--space-5);
+    padding-left: var(--space-5);
+}
+
+@media (min-width: 576px) {
+    .container {
+        max-width: var(--container-sm);
+    }
+}
+
+@media (min-width: 768px) {
+    .container {
+        max-width: var(--container-md);
+    }
+}
+
+@media (min-width: 992px) {
+    .container {
+        max-width: var(--container-lg);
+    }
+}
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: var(--container-xl);
+    }
+}
+
+@media (min-width: 1400px) {
+    .container {
+        max-width: var(--container-xxl);
+    }
+}

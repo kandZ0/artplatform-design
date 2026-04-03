@@ -1,0 +1,1217 @@
+/* _messages.css - Cosmic Messenger for Digital Artists */
+
+/* Основной контейнер сообщений с космической темой */
+.messages .messages-page {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, 
+        #0a0a12 0%, 
+        #0c0c1c 30%, 
+        #0f0f23 70%, 
+        #12122a 100%
+    );
+    position: relative;
+    overflow: hidden;
+}
+
+.messages .messages-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(74, 111, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139, 92, 246, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 40% 90%, rgba(0, 255, 157, 0.01) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+    animation: cosmic-float 20s ease-in-out infinite;
+}
+
+@keyframes cosmic-float {
+    0%, 100% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+    25% { background-position: 10% 10%, 5% 20%, 15% 5%; }
+    50% { background-position: 20% 5%, 10% 10%, 5% 15%; }
+    75% { background-position: 5% 15%, 15% 5%, 10% 10%; }
+}
+
+/* Шапка с градиентом и свечением */
+.messages .messages-page-header {
+    background: linear-gradient(135deg, 
+        rgba(26, 26, 46, 0.95) 0%,
+        rgba(34, 34, 58, 0.95) 100%
+    );
+    border-radius: 24px;
+    padding: 2.5rem 3rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(74, 111, 255, 0.15);
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(74, 111, 255, 0.15) inset;
+}
+
+.messages .messages-page-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        var(--cosmic-blue) 50%,
+        transparent 100%
+    );
+    opacity: 0.6;
+}
+
+.messages .messages-page-header h1 {
+    font-size: 2.8rem;
+    margin: 0;
+    background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.messages .messages-page-header h1 i {
+    background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.8rem;
+}
+
+.messages .messages-page-stats {
+    display: flex;
+    gap: 2rem;
+}
+
+.messages .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.messages .stat-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.messages .stat-item i {
+    font-size: 1.2rem;
+    color: var(--cosmic-blue);
+}
+
+.messages .stat-item span {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--moonlight);
+}
+
+/* Контейнер сообщений */
+.messages .messages-container {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 2.5rem;
+    height: calc(100vh - 220px);
+    min-height: 700px;
+}
+
+@media (max-width: 1200px) {
+    .messages .messages-container {
+        grid-template-columns: 320px 1fr;
+    }
+}
+
+@media (max-width: 992px) {
+    .messages .messages-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: auto;
+    }
+}
+
+/* Список бесед - Космическая панель */
+.messages .conversations-list {
+    background: linear-gradient(135deg, 
+        rgba(26, 26, 46, 0.95) 0%,
+        rgba(34, 34, 58, 0.95) 100%
+    );
+    border-radius: 24px;
+    border: 1px solid rgba(74, 111, 255, 0.15);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(74, 111, 255, 0.08) inset;
+}
+
+.messages .conversations-header {
+    padding: 1.8rem;
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.1) 0%,
+        rgba(139, 92, 246, 0.05) 100%
+    );
+    border-bottom: 1px solid rgba(74, 111, 255, 0.2);
+}
+
+.messages .conversations-header h3 {
+    margin: 0;
+    color: var(--starlight);
+    font-size: 1.4rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.messages .conversations-header h3 i {
+    color: var(--cosmic-blue);
+}
+
+.messages .conversation-search {
+    padding: 1.2rem 1.8rem;
+    border-bottom: 1px solid rgba(74, 111, 255, 0.15);
+}
+
+.messages .search-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(74, 111, 255, 0.2);
+    border-radius: 14px;
+    color: var(--starlight);
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.messages .search-input:focus {
+    outline: none;
+    border-color: var(--cosmic-blue);
+    background: rgba(74, 111, 255, 0.05);
+    box-shadow: 0 0 20px rgba(74, 111, 255, 0.15);
+}
+
+.messages .conversations-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    background: transparent;
+}
+
+/* Стилизация скроллбара */
+.messages .conversations-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages .conversations-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 3px;
+}
+
+.messages .conversations-scroll::-webkit-scrollbar-thumb {
+    background: var(--cosmic-blue);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.messages .conversations-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--nebula-purple);
+}
+
+.messages .no-conversations {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--comet-gray);
+}
+
+.messages .no-conversations i {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.3;
+    color: var(--cosmic-blue);
+}
+
+.messages .no-conversations p {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: var(--moonlight);
+}
+
+.messages .no-conversations small {
+    font-size: 0.95rem;
+    opacity: 0.7;
+}
+
+/* Элементы беседы */
+.messages .conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    border-radius: 18px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    margin-bottom: 0.8rem;
+    border: 1px solid transparent;
+    background: rgba(255, 255, 255, 0.02);
+    position: relative;
+    overflow: hidden;
+}
+
+.messages .conversation-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(74, 111, 255, 0.1) 50%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.messages .conversation-item:hover {
+    background: rgba(74, 111, 255, 0.08);
+    border-color: rgba(74, 111, 255, 0.3);
+    transform: translateX(8px);
+    box-shadow: 
+        0 5px 20px rgba(0, 0, 0, 0.2),
+        0 0 30px rgba(74, 111, 255, 0.1);
+}
+
+.messages .conversation-item:hover::before {
+    opacity: 1;
+}
+
+.messages .conversation-item.active {
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.15) 0%,
+        rgba(139, 92, 246, 0.1) 100%
+    );
+    border-color: var(--cosmic-blue);
+    transform: translateX(8px);
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(74, 111, 255, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.messages .conversation-item.active::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--cosmic-blue);
+}
+
+.messages .conversation-item.unread {
+    background: rgba(74, 111, 255, 0.05);
+}
+
+.messages .conversation-item.unread::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--cosmic-blue);
+    border-radius: 50%;
+    animation: pulse-unread 2s infinite;
+}
+
+@keyframes pulse-unread {
+    0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+    50% { opacity: 0.5; transform: translateY(-50%) scale(1.2); }
+}
+
+/* Аватарки */
+.messages .conversation-avatar {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    z-index: 2;
+}
+
+.messages .conversation-avatar img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.messages .conversation-item:hover .conversation-avatar img {
+    border-color: var(--cosmic-blue);
+    transform: scale(1.05);
+}
+
+.messages .conversation-item.active .conversation-avatar img {
+    border-color: var(--cosmic-blue);
+    box-shadow: 0 0 20px rgba(74, 111, 255, 0.3);
+}
+
+.messages .avatar-placeholder {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Онлайн статус */
+.messages .online-status {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    background: var(--plasma-green);
+    border: 2px solid var(--space-card);
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.messages .conversation-info {
+    flex: 1;
+    min-width: 0;
+    z-index: 2;
+}
+
+.messages .conversation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.3rem;
+}
+
+.messages .contact-name {
+    font-weight: 700;
+    color: var(--starlight);
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.2px;
+}
+
+.messages .conversation-time {
+    font-size: 0.85rem;
+    color: var(--comet-gray);
+    flex-shrink: 0;
+    font-weight: 500;
+}
+
+.messages .conversation-preview {
+    font-size: 0.9rem;
+    color: var(--comet-gray);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+}
+
+.messages .conversation-preview i {
+    font-size: 0.8rem;
+    opacity: 0.6;
+    margin-right: 0.3rem;
+}
+
+.messages .unread-count {
+    background: var(--cosmic-blue);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin-left: auto;
+    flex-shrink: 0;
+    animation: pulse-badge 1.5s infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* Область сообщений */
+.messages .messages-area {
+    background: linear-gradient(135deg, 
+        rgba(26, 26, 46, 0.95) 0%,
+        rgba(34, 34, 58, 0.95) 100%
+    );
+    border-radius: 24px;
+    border: 1px solid rgba(74, 111, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 40px rgba(74, 111, 255, 0.08) inset;
+}
+
+/* Состояние "нет выбранной беседы" */
+.messages .no-conversation-selected {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem;
+    color: var(--comet-gray);
+    background: transparent;
+    position: relative;
+}
+
+.messages .no-conversation-selected::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, 
+        rgba(74, 111, 255, 0.05) 0%,
+        transparent 70%
+    );
+    border-radius: 50%;
+}
+
+.messages .no-conversation-selected i {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    color: var(--cosmic-blue);
+    opacity: 0.3;
+    position: relative;
+    z-index: 2;
+}
+
+.messages .no-conversation-selected h3 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: var(--starlight);
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+}
+
+.messages .no-conversation-selected p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: var(--moonlight);
+    opacity: 0.8;
+    position: relative;
+    z-index: 2;
+}
+
+.messages .no-conversation-selected .btn {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    border: none;
+    padding: 0.9rem 2.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.messages .no-conversation-selected .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(74, 111, 255, 0.3);
+}
+
+/* Шапка выбранной беседы */
+.messages .messages-header {
+    padding: 1.8rem 2rem;
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.1) 0%,
+        rgba(139, 92, 246, 0.05) 100%
+    );
+    border-bottom: 1px solid rgba(74, 111, 255, 0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+
+.messages .messages-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        var(--cosmic-blue) 50%,
+        transparent 100%
+    );
+    opacity: 0.5;
+}
+
+.messages .contact-info {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.messages .contact-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(74, 111, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.messages .contact-info:hover .contact-avatar {
+    border-color: var(--cosmic-blue);
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(74, 111, 255, 0.3);
+}
+
+.messages .contact-info h3 {
+    margin: 0;
+    color: var(--starlight);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.messages .contact-info small {
+    color: var(--comet-gray);
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.messages .contact-info small i {
+    font-size: 0.8rem;
+}
+
+.messages .contact-info small .online-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--plasma-green);
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse-online 2s infinite;
+}
+
+@keyframes pulse-online {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.messages .contact-header-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.messages .profile-link-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 1.2rem;
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.2) 0%,
+        rgba(139, 92, 246, 0.1) 100%
+    );
+    border: 1px solid rgba(74, 111, 255, 0.3);
+    border-radius: 12px;
+    color: var(--starlight);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.messages .profile-link-btn:hover {
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.3) 0%,
+        rgba(139, 92, 246, 0.2) 100%
+    );
+    border-color: var(--cosmic-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(74, 111, 255, 0.2);
+}
+
+.messages .profile-link-btn i {
+    font-size: 1.1rem;
+    color: var(--cosmic-blue);
+}
+
+/* Список сообщений */
+.messages .messages-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    background: transparent;
+    position: relative;
+}
+
+.messages .messages-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.messages .messages-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 3px;
+}
+
+.messages .messages-list::-webkit-scrollbar-thumb {
+    background: var(--nebula-purple);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.messages .messages-list::-webkit-scrollbar-thumb:hover {
+    background: var(--cosmic-blue);
+}
+
+.messages .no-messages {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--comet-gray);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.messages .no-messages i {
+    font-size: 4.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--cosmic-blue);
+    opacity: 0.3;
+}
+
+.messages .no-messages p {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--moonlight);
+}
+
+.messages .no-messages small {
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+/* Разделители дат */
+.messages .chat-date-divider {
+    text-align: center;
+    margin: 1.5rem 0;
+    position: relative;
+}
+
+.messages .chat-date-divider::before,
+.messages .chat-date-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 45%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(74, 111, 255, 0.3) 50%,
+        transparent 100%
+    );
+}
+
+.messages .chat-date-divider::before {
+    left: 0;
+}
+
+.messages .chat-date-divider::after {
+    right: 0;
+}
+
+.messages .chat-date-divider span {
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.1) 0%,
+        rgba(139, 92, 246, 0.05) 100%
+    );
+    padding: 0.4rem 1.5rem;
+    border-radius: 20px;
+    color: var(--moonlight);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(74, 111, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* Сообщения */
+.messages .message-item {
+    display: flex;
+    gap: 1rem;
+    max-width: 65%;
+    animation: messageAppear 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes messageAppear {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px) scale(0.95); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+    }
+}
+
+.messages .message-item.sent {
+    margin-left: auto;
+    flex-direction: row-reverse;
+}
+
+.messages .message-item.received {
+    margin-right: auto;
+}
+
+.messages .message-sender-avatar {
+    flex-shrink: 0;
+    align-self: flex-end;
+    margin-bottom: 0.5rem;
+}
+
+.messages .message-sender-avatar img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.messages .message-item:hover .message-sender-avatar img {
+    border-color: rgba(74, 111, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.messages .message-content {
+    padding: 1rem 1.2rem;
+    border-radius: 20px;
+    max-width: 100%;
+    position: relative;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.messages .message-item.sent .message-content {
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.25) 0%,
+        rgba(139, 92, 246, 0.2) 100%
+    );
+    border: 1px solid rgba(74, 111, 255, 0.3);
+    border-bottom-right-radius: 4px;
+}
+
+.messages .message-item.received .message-content {
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom-left-radius: 4px;
+}
+
+.messages .message-item:hover .message-content {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.messages .message-sender-name {
+    font-weight: 700;
+    color: var(--moonlight);
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+}
+
+.messages .message-text {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.messages .message-text a {
+    color: var(--cosmic-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.messages .message-text a:hover {
+    text-decoration: underline;
+}
+
+.messages .message-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+}
+
+.messages .message-time {
+    color: var(--comet-gray);
+    font-weight: 500;
+}
+
+.messages .message-status {
+    color: var(--cosmic-blue);
+    font-size: 0.9rem;
+}
+
+/* Индикатор набора */
+.messages .typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--comet-gray);
+    font-size: 0.9rem;
+    margin-right: auto;
+    max-width: 220px;
+    backdrop-filter: blur(10px);
+    animation: typingPulse 2s infinite;
+}
+
+@keyframes typingPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.messages .typing-dots {
+    display: flex;
+    gap: 0.3rem;
+}
+
+.messages .typing-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--cosmic-blue);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.messages .typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.messages .typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% { 
+        transform: translateY(0); 
+        opacity: 0.5;
+    }
+    40% { 
+        transform: translateY(-6px); 
+        opacity: 1;
+    }
+}
+
+/* Форма отправки */
+.messages .message-form {
+    padding: 1.8rem 2rem;
+    border-top: 1px solid rgba(74, 111, 255, 0.2);
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.05) 0%,
+        rgba(139, 92, 246, 0.02) 100%
+    );
+    backdrop-filter: blur(10px);
+}
+
+.messages .message-form form {
+    gap: 1rem;
+    align-items: flex-end;
+}
+
+.messages .btn-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(74, 111, 255, 0.2);
+    color: var(--comet-gray);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    font-size: 1.1rem;
+}
+
+.messages .btn-icon:hover {
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.2) 0%,
+        rgba(139, 92, 246, 0.1) 100%
+    );
+    border-color: var(--cosmic-blue);
+    color: var(--starlight);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(74, 111, 255, 0.2);
+}
+
+.messages .form-group {
+    flex: 1;
+    margin: 0;
+}
+
+.messages .form-group textarea {
+    width: 100%;
+    min-height: 48px;
+    max-height: 150px;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.03) 0%,
+        rgba(255, 255, 255, 0.01) 100%
+    );
+    border: 1px solid rgba(74, 111, 255, 0.3);
+    border-radius: 16px;
+    color: var(--starlight);
+    font-size: 1rem;
+    resize: none;
+    font-family: inherit;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.messages .form-group textarea:focus {
+    outline: none;
+    border-color: var(--cosmic-blue);
+    background: linear-gradient(135deg, 
+        rgba(74, 111, 255, 0.08) 0%,
+        rgba(139, 92, 246, 0.04) 100%
+    );
+    box-shadow: 
+        0 0 30px rgba(74, 111, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.messages .btn-send {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.messages .btn-send::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.2), 
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.messages .btn-send:hover {
+    background: linear-gradient(135deg, var(--nebula-purple), var(--cosmic-blue));
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 
+        0 10px 30px rgba(74, 111, 255, 0.4),
+        0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+.messages .btn-send:hover::before {
+    left: 100%;
+}
+
+/* Анимации для новых сообщений */
+.messages .message-item.new {
+    animation: newMessagePulse 1s ease;
+}
+
+@keyframes newMessagePulse {
+    0% { 
+        transform: scale(0.9); 
+        opacity: 0; 
+    }
+    50% { 
+        transform: scale(1.02); 
+    }
+    100% { 
+        transform: scale(1); 
+        opacity: 1; 
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .messages .messages-page-header {
+        padding: 1.5rem;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+    
+    .messages .messages-page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .messages .messages-page-stats {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .messages .messages-container {
+        gap: 1.5rem;
+    }
+    
+    .messages .message-item {
+        max-width: 85%;
+    }
+    
+    .messages .message-form form {
+        gap: 0.8rem;
+    }
+    
+    .messages .btn-icon,
+    .messages .btn-send {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+/* Эффект стеклянного морфизма */
+.glass-morphism {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Градиентные границы */
+.gradient-border {
+    position: relative;
+    border: double 2px transparent;
+    background-image: 
+        linear-gradient(var(--space-card), var(--space-card)), 
+        linear-gradient(135deg, var(--cosmic-blue), var(--nebula-purple));
+    background-origin: border-box;
+    background-clip: content-box, border-box;
+}
+
+/* Плавающие элементы */
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Свечение */
+.glow {
+    box-shadow: 0 0 20px var(--cosmic-blue);
+    animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 20px var(--cosmic-blue); }
+    50% { box-shadow: 0 0 30px var(--cosmic-blue); }
+}
+
+/* Партиклы для атмосферы */
+.messages-particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: rgba(74, 111, 255, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: particle-float 5s linear infinite;
+}
+
+@keyframes particle-float {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px);
+        opacity: 0;
+    }
+}

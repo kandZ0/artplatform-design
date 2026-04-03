@@ -1,0 +1,119 @@
+/* Sidebar Layout */
+.sidebar {
+    background: var(--space-card);
+    border-right: var(--border-space);
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    padding-top: 70px;
+    transition: transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-100%);
+}
+
+.sidebar-header {
+    padding: var(--space-4);
+    border-bottom: var(--border-space);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-close {
+    background: none;
+    border: none;
+    color: var(--starlight);
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.sidebar-close:hover {
+    opacity: 1;
+}
+
+.sidebar-nav {
+    padding: var(--space-4) 0;
+}
+
+.sidebar-item {
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    align-items: center;
+    color: var(--starlight);
+    text-decoration: none;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-left-color: var(--cosmic-blue);
+}
+
+.sidebar-item.active {
+    background: rgba(74, 111, 255, 0.1);
+    border-left-color: var(--cosmic-blue);
+    color: var(--cosmic-blue);
+}
+
+.sidebar-icon {
+    margin-right: var(--space-3);
+    width: 20px;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.sidebar-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.sidebar-divider {
+    height: 1px;
+    background: var(--border-space);
+    margin: var(--space-4);
+    opacity: 0.3;
+}
+
+.sidebar-footer {
+    padding: var(--space-4);
+    margin-top: auto;
+    border-top: var(--border-space);
+    font-size: 0.8rem;
+    color: var(--comet-gray);
+}
+
+/* Mobile sidebar */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.open {
+        transform: translateX(0);
+    }
+    
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+        display: none;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
